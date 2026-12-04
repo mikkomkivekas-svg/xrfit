@@ -11,7 +11,7 @@ const ready = (async () => {
   postMessage({ type: "status", text: "Loading numpy and scipy…" });
   await py.loadPackage(["numpy", "scipy"]);
   postMessage({ type: "status", text: "Loading xrfit…" });
-  const zip = await (await fetch("xrfit-py.zip?v=6d33a526ea")).arrayBuffer();
+  const zip = await (await fetch("xrfit-py.zip?v=bb4379ed71")).arrayBuffer();
   py.unpackArchive(zip, "zip");
   await py.runPythonAsync(`
 import sys, json

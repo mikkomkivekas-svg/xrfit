@@ -210,5 +210,7 @@ Two temporary plot windows open over the page without changing the main plot (cl
 ### Kaolinite example
 The **Kaolinite, Al and Si** example loads a kaolinite-on-paper spectrum with Al K and Si K fitted in a local window (1.1 to 2.2 keV) with a sixth-order background. A cubic background over the whole 0.8 to 3.5 keV range stays too high in the valley between the two peaks.
 
+The **SiO2 on PET, Si** example is a weak Si K line on the flank of the shelf under the Rh L peaks. A 0.8 to 3.5 keV window cannot fit it (the Si area changes from 1600 to 4100 counts with polynomial order 3 to 9). The example uses a 1.1 to 2.2 keV window, a fifth-order background and fixed zero and gain (chi2 about 1.1). Keep the upper edge at 2.2 keV: the Rh Ll shoulder at 2.3 to 2.4 keV breaks the polynomial. Background choice alone moves the Si area by about 10 to 15 %, so use one setting for all samples.
+
 ### Hardware in the path
 The two examples and the Simulator include the 50 µm Be tube window, 17 mm of air between the tube and the sample, and the detector's CH window. The CH window is a 0.5 µm polypropylene placeholder, so edit its thickness when you know it. `Air` is available as a filter material.

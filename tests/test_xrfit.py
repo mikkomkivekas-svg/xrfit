@@ -554,3 +554,12 @@ def test_kaolinite_example():
     assert s["elements"] == ["Al-K", "Si-K"] and s["poly_order"] == 6 and (s["emin"], s["emax"]) == (1.1, 2.2)
     out = webapp.api_fit({"config": s}, {})
     assert out["chi2red"] < 2.0
+
+
+def test_sio2_pet_example():
+    from xrfit import webapp
+    ex = webapp.api_example({}, {"name": ["sio2pet"]})
+    s = ex["suggest"]
+    assert s["poly_order"] == 5 and (s["emin"], s["emax"]) == (1.1, 2.2) and "zero" not in s["free"]
+    out = webapp.api_fit({"config": s}, {})
+    assert out["chi2red"] < 2.0

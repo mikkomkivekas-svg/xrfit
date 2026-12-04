@@ -369,6 +369,25 @@ def api_example(body, query):
             "matrix": {"layers": [{"name": "", "composition": "", "density": "", "thickness_um": "", "fit_thickness": False, "reference": ""}],
                        "alpha_in": 90.0, "alpha_out": 43.0, "k": "", "fit_k": True, "secondary": True,
                        "detector": {"si_mm": 0.5, "be_um": 0, "air_mm": 30, "spot_mm": 40, "spot_profile": "uniform", "filters": [{"material": "Polypropylene", "density": "", "thickness_um": 0.5}]}}})
+    if name == "sio2pet":
+        spec = core.load_spectrum(os.path.join(DATA_DIR, "example_sio2_pet.vspc"))
+        spec.name = "sio2-on-pet-si-k.vspc"
+        # Thin SiO2 on PET, 5 kV Rh tube. Si K (1.74 keV) is weak and sits on the steep flank of the shelf under the Rh L
+        # peaks (2.7-3.0 keV). In a 0.8-3.5 keV window the Si area depends on the polynomial order (1600 to 4100 counts for
+        # orders 3 to 9, chi2 above 9). A local window 1.1-2.2 keV with a fourth to fifth order background gives chi2 about 1.1.
+        # Do not go above 2.2 keV (Rh Ll shoulder at 2.3-2.4 keV). Zero and gain are fixed (they drift by about 10 eV between
+        # files); the peaks at 0.96, 1.09 and 1.22 keV are Si escape peaks of Rh La, Rh Lb and Ar K and lie outside the window.
+        return set_spectrum(spec, {
+            "elements": ["Al-K", "Si-K"], "instrument": [],
+            "beam_filters": [{"material": "Be", "density": "", "thickness_um": 50}, {"material": "Air", "density": "", "thickness_um": 17000}],
+            "e0": 5.0, "scatter_angle": 133.0, "zero": 0.0, "gain": 0.00487, "emin": 1.1, "emax": 2.2,
+            "noise": 0.047, "fano": 0.122, "tail_frac": 0.0, "step_frac": 0.0,
+            "esc_frac": 0.0, "esc_scale": 1.13, "tail2_frac": 0.0, "beta2": 0.5,
+            "free": ["noise", "fano", "esc_scale"],
+            "background": "snip+poly", "poly_order": 5, "snip_width": 24, "sum_peaks": False,
+            "matrix": {"layers": [{"name": "", "composition": "", "density": "", "thickness_um": "", "fit_thickness": False, "reference": ""}],
+                       "alpha_in": 90.0, "alpha_out": 43.0, "k": "", "fit_k": True, "secondary": True,
+                       "detector": {"si_mm": 0.5, "be_um": 0, "air_mm": 30, "spot_mm": 40, "spot_profile": "uniform", "filters": [{"material": "Polypropylene", "density": "", "thickness_um": 0.5}]}}})
     raise ApiError("Unknown example.", 404)
 
 
